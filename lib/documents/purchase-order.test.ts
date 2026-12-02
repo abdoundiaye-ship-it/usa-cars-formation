@@ -22,6 +22,7 @@ const input: PurchaseOrderInput = {
     model_year: 2020,
     purchase_location: "Houston, TX",
     title_status: null,
+    destination_country: "senegal",
   },
   auctionAt: new Date("2026-10-21T15:30:00Z"),
   maxBidCents: 1_245_000,

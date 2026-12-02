@@ -53,6 +53,7 @@ const input: ContractInput = {
     title_status: null,
     purchase_location: "Houston, TX",
     departure_port: null,
+    destination_country: "senegal",
   },
 };
 
