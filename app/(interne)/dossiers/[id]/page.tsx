@@ -7,7 +7,13 @@ import { buttonClasses } from "@/components/ui/button";
 import { Alert, Badge, Card, EmptyState, PageHeader } from "@/components/ui/feedback";
 import { requireInternal } from "@/lib/auth/access";
 import { canAccess, SCREEN_ROLES } from "@/lib/auth/roles";
-import { CONTRACT_STATUS_LABELS, PLATFORM_LABELS, STAGE_LABELS, VEHICLE_CATEGORY_LABELS } from "@/lib/dossiers/labels";
+import {
+  CONTRACT_STATUS_LABELS,
+  DESTINATION_COUNTRY_LABELS,
+  PLATFORM_LABELS,
+  STAGE_LABELS,
+  VEHICLE_CATEGORY_LABELS,
+} from "@/lib/dossiers/labels";
 import { formatDate, formatDateTime, formatInteger } from "@/lib/format";
 import { currentNumbers } from "@/lib/server/settings-values";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -410,6 +416,7 @@ export default async function DossierPage({ params, searchParams }: PageProps<"/
                 ["Statut du titre", dossier.title_status],
                 ["Lieu d’achat", dossier.purchase_location],
                 ["Port de départ", dossier.departure_port],
+                ["Pays de destination", DESTINATION_COUNTRY_LABELS[dossier.destination_country]],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-muted">{label}</dt>

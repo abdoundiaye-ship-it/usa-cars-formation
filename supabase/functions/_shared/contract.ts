@@ -2,7 +2,17 @@
  * Contrat de prestation d'un dossier (US-2.2, règle R14) : données du modèle templates/contrat_prestation.docx.
  * Module autonome (Deno et Vitest) — voir docx.ts.
  */
-import { BLANK, formatDate, formatInteger, platformBoxes, renderTemplate, text, type AuctionPlatform } from "./docx.ts";
+import {
+  ageImportConfirmation,
+  BLANK,
+  formatDate,
+  formatInteger,
+  platformBoxes,
+  renderTemplate,
+  text,
+  type AuctionPlatform,
+  type DestinationCountry,
+} from "./docx.ts";
 import { CONTRACT_TEMPLATE_BASE64, CONTRACT_TEMPLATE_VERSION } from "./document-templates.generated.ts";
 
 export { BLANK, CONTRACT_TEMPLATE_VERSION, platformBoxes };
@@ -65,6 +75,7 @@ export interface ContractDossier {
   title_status: string | null;
   purchase_location: string | null;
   departure_port: string | null;
+  destination_country: DestinationCountry;
 }
 
 /** Article 33 : durées de conservation après la clôture (paramètres, décision G2-a), null tant qu'elles sont vides. */
@@ -143,6 +154,9 @@ export function buildContractData(input: ContractInput): Record<string, string |
     port_prevu: text(dossier.departure_port),
     conservation_comptable: retentionYearsText(input.retention.accounting),
     conservation_autres: retentionYearsText(input.retention.other),
+    confirmation_age: ageImportConfirmation(dossier.destination_country),
+    // Clause d'âge de l'article 5 : la variante Gambie (prose dans le modèle) remplace la prose sénégalaise.
+    dest_gambia: dossier.destination_country === "gambia",
   };
 }
 

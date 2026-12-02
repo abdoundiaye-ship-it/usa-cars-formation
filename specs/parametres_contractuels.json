@@ -245,6 +245,14 @@
       "source": "idem"
     },
     {
+      "key": "import.age_exempt_countries",
+      "value": ["gambia"],
+      "type": "string[]",
+      "status": "confirme",
+      "source": "R8 — pays exemptés du contrôle de l’âge : les limites 10/15 ans ne visent que le Sénégal ; la Gambie n’a aucune limite d’âge maximum",
+      "lot": "destination"
+    },
+    {
       "key": "tracking.max_days_without_check_in_transit",
       "value": 3,
       "type": "integer",

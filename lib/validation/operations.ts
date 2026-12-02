@@ -155,6 +155,8 @@ export const vehicleSchema = z.object({
   color: optionalText(40, "40 caractères au maximum."),
   purchaseLocation: optionalText(120, "120 caractères au maximum."),
   departurePort: optionalText(80, "80 caractères au maximum."),
+  // Pays de destination (R8) : pilote le contrôle de l'âge à l'importation. Défaut « senegal » (comportement existant).
+  destinationCountry: z.enum(["senegal", "gambia"], "Choisissez le pays de destination.").prefault("senegal"),
   notes: optionalText(2000, "2 000 caractères au maximum."),
 });
 

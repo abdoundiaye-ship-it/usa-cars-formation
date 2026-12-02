@@ -8,6 +8,7 @@ export type AppRole = "admin" | "ops" | "accounting" | "management" | "client";
 export type DossierStage = "opening" | "purchase" | "us_transport" | "container" | "ocean" | "dakar" | "closing";
 export type AuctionPlatform = "copart" | "iaa" | "other";
 export type VehicleCategory = "passenger" | "light_utility" | "truck_or_bus";
+export type DestinationCountry = "senegal" | "gambia";
 export type AcceptanceMethod = "scanned_paper" | "whatsapp" | "portal";
 export type ClientKind = "person" | "company";
 export type IdDocumentType = "national_id" | "passport" | "residence_permit" | "other";
@@ -117,6 +118,7 @@ export type DossierRow = {
   declared_condition: string | null;
   purchase_location: string | null;
   departure_port: string | null;
+  destination_country: DestinationCountry;
   notes: string | null;
   params_as_of: string;
   duplicated_from: string | null;
@@ -1455,6 +1457,7 @@ export type Database = {
       dossier_stage: DossierStage;
       auction_platform: AuctionPlatform;
       vehicle_category: VehicleCategory;
+      destination_country: DestinationCountry;
       acceptance_method: AcceptanceMethod;
     };
     CompositeTypes: Record<string, never>;

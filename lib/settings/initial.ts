@@ -93,6 +93,17 @@ export const SETTINGS_LOTS: Record<string, SettingsLot> = {
       "-- ne pas modifier à la main. Valeurs modifiables ensuite dans l’écran Paramètres.",
     ],
   },
+  destination: {
+    migrationPath: "supabase/migrations/20261202100000_parametres_destination.sql",
+    effectiveFrom: "2026-12-02T00:00:00Z",
+    header: [
+      "-- Pays de destination — pays exemptés du contrôle de l’âge à l’importation (R8).",
+      "-- Les limites 10/15 ans par catégorie (import.max_age_years_*) ne s’appliquent qu’au Sénégal ;",
+      "-- tout pays listé ici (ex. la Gambie) n’est soumis à aucune limite d’âge maximum.",
+      "-- GÉNÉRÉ par `pnpm settings:generate` depuis specs/parametres_contractuels.json (lot « destination ») :",
+      "-- ne pas modifier à la main. Valeurs modifiables ensuite dans l’écran Paramètres.",
+    ],
+  },
 };
 
 /** Paramètres du JSON regroupés par lot. */

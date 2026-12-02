@@ -72,7 +72,10 @@ Structure fixe d’un devis :
 
 - Un ordre d’achat signé est requis avant de passer le dossier au statut « Enchère en cours ».
 - Champs : plateforme, lot, VIN, enchère maximale (USD), dépôt, confirmations du client (4 cases de l’annexe B), date-heure de signature.
-- Contrôle de l’âge : `année_courante − année_modèle > {import.max_age_years_*}` selon la catégorie → alerte bloquante (dérogation admin possible, motivée, journalisée).
+- Contrôle de l’âge, **piloté par le pays de destination du véhicule** (`dossiers.destination_country`) :
+  - **Sénégal** : `année_courante − année_modèle > {import.max_age_years_*}` selon la catégorie (10 ans tourisme et utilitaire léger, 15 ans camions/transport de personnes) → alerte bloquante (dérogation admin possible, motivée, journalisée).
+  - **Pays exempté** listé dans `{import.age_exempt_countries}` (ex. la **Gambie**) : aucune limite d’âge maximum, le véhicule est accepté quel que soit son millésime.
+  - La liste des pays exemptés est un paramètre (CLAUDE.md règle 4) : étendre à un autre pays se fait via `settings`, sans migration de code.
 - Un prix d’adjudication saisi > enchère maximale → alerte et validation admin obligatoire.
 
 ## R9. Remise des documents et propriété (contrat art. 11, 15)

@@ -59,8 +59,44 @@ function fillValueCell(xml: string, label: string, tag: string): string {
   return `${xml.slice(0, insertAt)}${run}${xml.slice(insertAt)}`;
 }
 
+/**
+ * Annexe B — confirmation de la limite d'âge : balise `{confirmation_age}` dont la valeur dépend du pays de
+ * destination (R8, voir ageImportConfirmation dans _shared/docx.ts). Présente dans le contrat complet et dans
+ * l'ordre d'achat extrait, qui partagent cette phrase.
+ */
+function tagAgeConfirmation(xml: string): string {
+  return replaceText(
+    xml,
+    "☐ avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal ;",
+    "{confirmation_age}",
+  );
+}
+
+/**
+ * Clause substantielle (corps du contrat, article 5) sur la limite d'âge. Section docxtemplater selon la
+ * destination (R8) : la prose sénégalaise — valeurs du décret comprises, conservées dans le document et non dans
+ * le code (CLAUDE.md règle 4) — s'affiche hors Gambie ; une mention propre à la Gambie la remplace sinon (tous
+ * les véhicules débarquent à Dakar, mais ceux destinés à la Gambie ne sont pas soumis à la limite sénégalaise).
+ */
+const AGE_CLAUSE_SENEGAL =
+  "Le Client vérifie que l’âge du véhicule respecte la limite d’âge à l’importation en vigueur au Sénégal à la date d’embarquement. À titre indicatif, le décret signé le 24 octobre 2025 fixe cette limite à 10 ans pour les véhicules de tourisme et les utilitaires légers de moins de 3,5 tonnes, et à 15 ans pour les camions et véhicules de transport de personnes, ";
+const AGE_CLAUSE_END = ". Cette vérification est confirmée dans l’Ordre d’achat.";
+const AGE_CLAUSE_GAMBIA =
+  "Le véhicule est débarqué au port de Dakar, puis acheminé vers la Gambie, sa destination finale ; à ce titre, il n’est pas soumis à la limite d’âge à l’importation en vigueur au Sénégal. Cette vérification est confirmée dans l’Ordre d’achat.";
+
+function tagAgeClause(xml: string): string {
+  let out = replaceText(xml, AGE_CLAUSE_SENEGAL, `{^dest_gambia}${AGE_CLAUSE_SENEGAL}`);
+  out = replaceText(
+    out,
+    AGE_CLAUSE_END,
+    `${AGE_CLAUSE_END}{/dest_gambia}{#dest_gambia}${AGE_CLAUSE_GAMBIA}{/dest_gambia}`,
+  );
+  return out;
+}
+
 function tagDocument(xml: string): string {
-  let out = xml;
+  let out = tagAgeConfirmation(xml);
+  out = tagAgeClause(out);
   out = replaceText(
     out,
     "Référence contrat : ____________________    Référence dossier : ____________________    Date : ____ / ____ / ______",
@@ -152,6 +188,7 @@ function extractAnnexB(xml: string): string {
 
 function tagPurchaseOrder(xml: string): string {
   let out = extractAnnexB(xml);
+  out = tagAgeConfirmation(out);
   out = replaceText(out, "☐ COPART   ☐ IAA   ☐ Autre", "{plateforme_cases}", 1);
   for (const [label, tag] of [
     ["Référence dossier", "dossier_reference"],

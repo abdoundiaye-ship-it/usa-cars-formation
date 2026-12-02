@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import {
   ACCEPTANCE_METHOD_LABELS,
+  DESTINATION_COUNTRY_LABELS,
   PLATFORM_LABELS,
-  PURCHASE_ORDER_ACKNOWLEDGEMENTS,
+  purchaseOrderAcknowledgements,
   VEHICLE_CATEGORY_LABELS,
 } from "@/lib/dossiers/labels";
 import type { FormState } from "@/lib/forms";
-import type { DossierRow } from "@/lib/supabase/database.types";
+import type { DestinationCountry, DossierRow } from "@/lib/supabase/database.types";
 import { useFormAction } from "@/lib/use-form-action";
 import { cn } from "@/lib/utils";
 import { createDossier, duplicateDossier, recordAcceptance, regenerateContract, updateVehicle } from "./actions";
@@ -82,6 +83,26 @@ function VehicleFields({ state, dossier }: { state: FormState; dossier?: Dossier
           <Select {...aria} name="vehicleCategory" defaultValue={v("vehicleCategory", dossier?.vehicle_category)}>
             <option value="">— À préciser —</option>
             {Object.entries(VEHICLE_CATEGORY_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </Select>
+        )}
+      </Field>
+      <Field
+        id="destinationCountry"
+        label="Pays de destination"
+        hint="Détermine le contrôle de l’âge : limites au Sénégal, aucune limite en Gambie"
+        error={e.destinationCountry}
+      >
+        {(aria) => (
+          <Select
+            {...aria}
+            name="destinationCountry"
+            defaultValue={v("destinationCountry", dossier?.destination_country ?? "senegal")}
+          >
+            {Object.entries(DESTINATION_COUNTRY_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>
@@ -244,6 +265,7 @@ export function AcceptanceForm({
   subjectId,
   today,
   insurancePremium,
+  destinationCountry,
 }: {
   dossierId: string;
   subject: "contract" | "purchase_order" | "quote" | "extra_cost";
@@ -251,6 +273,8 @@ export function AcceptanceForm({
   today: string;
   /** Devis : prime de l'option C affichée avec le choix d'assurance (X1). */
   insurancePremium?: string;
+  /** Ordre d'achat : pays de destination pour adapter les confirmations de l'annexe B (R8). */
+  destinationCountry?: DestinationCountry;
 }) {
   const { state, pending, formProps } = useFormAction(recordAcceptance);
   const [method, setMethod] = useState(state.data?.method ?? "scanned_paper");
@@ -332,7 +356,7 @@ export function AcceptanceForm({
       {isOrder && (
         <fieldset className="flex flex-col gap-2" aria-describedby={e.acknowledgements ? id("acks-erreur") : undefined}>
           <legend className="mb-1 text-sm font-medium">Confirmations cochées par le client sur l’ordre signé</legend>
-          {PURCHASE_ORDER_ACKNOWLEDGEMENTS.map(([key, label]) => (
+          {purchaseOrderAcknowledgements(destinationCountry ?? "senegal").map(([key, label]) => (
             <label key={key} className="flex items-start gap-2 text-sm">
               <input
                 type="checkbox"

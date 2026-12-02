@@ -18,6 +18,7 @@ import type {
   DossierStage,
   IdDocumentType,
   VehicleCategory,
+  DestinationCountry,
 } from "@/lib/supabase/database.types";
 
 /** Libellés français des données opérationnelles (vocabulaire métier, CLAUDE.md §5). */
@@ -53,6 +54,12 @@ export const VEHICLE_CATEGORY_LABELS: Record<VehicleCategory, string> = {
   passenger: "Véhicule de tourisme",
   light_utility: "Utilitaire léger (< 3,5 t)",
   truck_or_bus: "Camion ou transport de personnes",
+};
+
+/** Pays de destination du véhicule (R8). Pilote le contrôle de l’âge : limites au Sénégal, aucune limite en Gambie. */
+export const DESTINATION_COUNTRY_LABELS: Record<DestinationCountry, string> = {
+  senegal: "Sénégal",
+  gambia: "Gambie",
 };
 
 export const CLIENT_KIND_LABELS: Record<ClientKind, string> = {
@@ -154,13 +161,28 @@ export const CONFIRMATION_LABELS: Record<ConfirmationCode, string> = {
   balance_paid: "Solde réglé",
 };
 
-/** Les 4 confirmations de l’annexe B, cochées par le client sur l’ordre d’achat signé. */
-export const PURCHASE_ORDER_ACKNOWLEDGEMENTS = [
-  ["vehicle_info", "a pris connaissance des informations et photos de la plateforme et accepte le véhicule en l’état"],
-  ["import_age", "a vérifié que l’âge du véhicule respecte la limite d’importation au Sénégal"],
-  ["binding_win", "sait que le lot remporté l’engage et que le paiement 1 est dû dans le délai de l’article 9.1"],
-  ["duties_excluded", "sait que les droits et taxes au Sénégal ne sont pas inclus, sauf mention au devis"],
-] as const;
+/**
+ * Les 4 confirmations de l’annexe B, cochées par le client sur l’ordre d’achat signé.
+ * Seule la confirmation sur l’âge dépend de la destination (R8) : tous les véhicules sont débarqués à Dakar,
+ * mais ceux destinés à la Gambie ne sont pas soumis à la limite d’âge sénégalaise. Les droits et taxes restent
+ * ceux du Sénégal (dédouanement à Dakar). Les clés et l’ordre restent identiques.
+ */
+export function purchaseOrderAcknowledgements(destination: DestinationCountry): readonly (readonly [string, string])[] {
+  return [
+    [
+      "vehicle_info",
+      "a pris connaissance des informations et photos de la plateforme et accepte le véhicule en l’état",
+    ],
+    [
+      "import_age",
+      destination === "gambia"
+        ? "a été informé que, le véhicule étant destiné à la Gambie, il n’est pas soumis à la limite d’âge à l’importation au Sénégal"
+        : "a vérifié que l’âge du véhicule respecte la limite d’importation au Sénégal",
+    ],
+    ["binding_win", "sait que le lot remporté l’engage et que le paiement 1 est dû dans le délai de l’article 9.1"],
+    ["duties_excluded", "sait que les droits et taxes au Sénégal ne sont pas inclus, sauf mention au devis"],
+  ] as const;
+}
 
 /** Statuts du conteneur (mêmes codes que l’étape Maritime du dossier). */
 export const CONTAINER_STATUS_LABELS: Record<ContainerStatus, string> = {

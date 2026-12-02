@@ -90,7 +90,7 @@ Le Client sélectionne le véhicule et demeure responsable de son choix, notamme
 
 - Le Client est responsable de toute vérification préalable qu’il juge nécessaire.
 
-- Le Client vérifie que l’âge du véhicule respecte la limite d’âge à l’importation en vigueur au Sénégal à la date d’embarquement. À titre indicatif, le décret signé le 24 octobre 2025 fixe cette limite à 10 ans pour les véhicules de tourisme et les utilitaires légers de moins de 3,5 tonnes, et à 15 ans pour les camions et véhicules de transport de personnes, <span class="mark">sous réserve du texte publié au Journal officiel et de ses modifications</span>. Cette vérification est confirmée dans l’Ordre d’achat.
+- Le Client vérifie que l’âge du véhicule respecte la limite d’âge à l’importation en vigueur au Sénégal à la date d’embarquement. À titre indicatif, le décret signé le 24 octobre 2025 fixe cette limite à 10 ans pour les véhicules de tourisme et les utilitaires légers de moins de 3,5 tonnes, et à 15 ans pour les camions et véhicules de transport de personnes, <span class="mark">sous réserve du texte publié au Journal officiel et de ses modifications</span>. Cette vérification est confirmée dans l’Ordre d’achat. *(Selon la destination finale — R8 : tous les véhicules sont débarqués à Dakar, mais un véhicule destiné à la Gambie n’est pas soumis à cette limite d’âge sénégalaise ; le contrat généré porte alors la mention correspondante.)*
 
 **Article 6 – Ordre d’achat et mandat d’enchère**
 
@@ -399,7 +399,7 @@ Je soussigné(e), le Client, autorise USA CARS à enchérir pour mon compte sur 
 
 ☐ avoir pris connaissance des informations et photos publiées par la plateforme et accepter le véhicule dans l’état annoncé ;
 
-☐ avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal ;
+☐ avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal (confirmation adaptée selon la destination finale : un véhicule débarqué à Dakar mais destiné à la Gambie n’est pas soumis à cette limite d’âge — voir R8) ;
 
 ☐ savoir que le lot remporté l’engage et que le Paiement 1 est dû dans le délai de l’article 9.1 ;
 

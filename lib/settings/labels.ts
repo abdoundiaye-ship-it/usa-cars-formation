@@ -73,6 +73,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "import.max_age_years_passenger": "Âge maximal — véhicules de tourisme (ans)",
   "import.max_age_years_light_utility": "Âge maximal — utilitaires légers < 3,5 t (ans)",
   "import.max_age_years_trucks_passenger_transport": "Âge maximal — camions et transport de personnes (ans)",
+  "import.age_exempt_countries": "Pays exemptés du contrôle de l’âge à l’importation",
   "tracking.max_days_without_check_in_transit": "Alerte sans vérification du suivi en transit (jours)",
   "data.retention_years": "Conservation des données (hors pièces comptables) après clôture (ans)",
   "data.retention_years_accounting": "Conservation des pièces comptables après clôture (ans)",

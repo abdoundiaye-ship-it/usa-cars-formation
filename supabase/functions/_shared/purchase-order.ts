@@ -3,12 +3,14 @@
  * Module autonome (Deno et Vitest) — voir docx.ts.
  */
 import {
+  ageImportConfirmation,
   formatDateTimeDakar,
   formatUsdCents,
   platformBoxes,
   renderTemplate,
   text,
   type AuctionPlatform,
+  type DestinationCountry,
 } from "./docx.ts";
 import { PURCHASE_ORDER_TEMPLATE_BASE64, PURCHASE_ORDER_TEMPLATE_VERSION } from "./document-templates.generated.ts";
 
@@ -27,6 +29,7 @@ export interface PurchaseOrderInput {
     model_year: number | null;
     purchase_location: string | null;
     title_status: string | null;
+    destination_country: DestinationCountry;
   };
   auctionAt: Date | null;
   maxBidCents: number;
@@ -53,6 +56,7 @@ export function buildPurchaseOrderData(input: PurchaseOrderInput): Record<string
     statut_titre: text(dossier.title_status),
     enchere_max: formatUsdCents(input.maxBidCents),
     depot: input.depositCents > 0 ? `${formatUsdCents(input.depositCents)} (montant attendu)` : "Aucun",
+    confirmation_age: ageImportConfirmation(dossier.destination_country),
   };
 }
 

@@ -48,6 +48,7 @@ function vehicleRow(input: VehicleInput) {
     color: input.color,
     purchase_location: input.purchaseLocation,
     departure_port: input.departurePort,
+    destination_country: input.destinationCountry,
     notes: input.notes,
   };
 }

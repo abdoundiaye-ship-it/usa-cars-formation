@@ -7,8 +7,9 @@ import {
   ACCEPTANCE_METHOD_LABELS,
   CONFIRMATION_LABELS,
   CONTAINER_STATUS_LABELS,
+  DESTINATION_COUNTRY_LABELS,
   DOCUMENT_KIND_LABELS,
-  PURCHASE_ORDER_ACKNOWLEDGEMENTS,
+  purchaseOrderAcknowledgements,
   PURCHASE_ORDER_STATUS_LABELS,
   STAGE_LABELS,
   STAGES,
@@ -194,7 +195,9 @@ export function PurchaseOrderSection({
       {ageCheck && (
         <Alert tone={ageCheck.status === "ok" ? "success" : order?.age_override_reason ? "info" : "danger"}>
           {ageCheck.status === "ok"
-            ? `Âge du véhicule conforme : ${ageCheck.age} an${ageCheck.age === 1 ? "" : "s"} (limite ${ageCheck.max_age} ans).`
+            ? ageCheck.max_age === null
+              ? `Non soumis à la limite d’âge sénégalaise (destination : ${DESTINATION_COUNTRY_LABELS[dossier.destination_country]}).`
+              : `Âge du véhicule conforme : ${ageCheck.age} an${ageCheck.age === 1 ? "" : "s"} (limite ${ageCheck.max_age} ans).`
             : ageCheck.status === "too_old"
               ? `Véhicule trop âgé pour l’importation : ${ageCheck.age} ans (limite ${ageCheck.max_age} ans).`
               : "Âge non vérifiable : renseignez l’année et la catégorie du véhicule."}
@@ -237,7 +240,7 @@ export function PurchaseOrderSection({
           <AcceptanceSummary acceptance={acceptance} staffName={staffName} />
           {acceptance.decision === "accepted" && (
             <ul className="text-muted list-inside list-disc text-xs">
-              {PURCHASE_ORDER_ACKNOWLEDGEMENTS.map(([key, label]) => (
+              {purchaseOrderAcknowledgements(dossier.destination_country).map(([key, label]) => (
                 <li key={key}>Le client {label}.</li>
               ))}
             </ul>
@@ -259,7 +262,13 @@ export function PurchaseOrderSection({
       {canWrite && order?.status === "pending" && (
         <div className="border-border border-t pt-4">
           <h3 className="mb-3 font-medium">Enregistrer la signature de l’ordre d’achat</h3>
-          <AcceptanceForm dossierId={dossier.id} subject="purchase_order" subjectId={order.id} today={today} />
+          <AcceptanceForm
+            dossierId={dossier.id}
+            subject="purchase_order"
+            subjectId={order.id}
+            today={today}
+            destinationCountry={dossier.destination_country}
+          />
         </div>
       )}
     </Card>

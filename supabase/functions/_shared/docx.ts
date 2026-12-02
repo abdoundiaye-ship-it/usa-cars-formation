@@ -10,6 +10,9 @@ export const BLANK = "____________";
 
 export type AuctionPlatform = "copart" | "iaa" | "other";
 
+/** Pays de destination du véhicule (R8) ; mêmes valeurs que lib/supabase/database.types.ts. */
+export type DestinationCountry = "senegal" | "gambia";
+
 /** Valeur imprimable ; espace réservé si absente. */
 export const text = (value: string | number | null | undefined): string => {
   if (value === null || value === undefined) return BLANK;
@@ -61,6 +64,18 @@ export function formatUsdCents(cents: number): string {
 export function platformBoxes(platform: AuctionPlatform | null): string {
   const box = (value: AuctionPlatform) => (platform === value ? "☒" : "☐");
   return `${box("copart")} COPART   ${box("iaa")} IAA   ${box("other")} Autre`;
+}
+
+/**
+ * Confirmation de l'annexe B relative à la limite d'âge, selon le pays de destination finale (R8). Tous les
+ * véhicules sont débarqués à Dakar ; ceux dont la destination finale est la Gambie ne sont pas soumis à la
+ * limite d'âge sénégalaise. Texte exact du nœud `{confirmation_age}` du modèle (voir
+ * scripts/prepare-document-templates.ts) ; le « ☐ » et le « ; » final font partie de la phrase du contrat.
+ */
+export function ageImportConfirmation(destination: DestinationCountry): string {
+  return destination === "gambia"
+    ? "☐ avoir été informé que, le véhicule étant destiné à la Gambie, il n’est pas soumis à la limite d’âge à l’importation au Sénégal ;"
+    : "☐ avoir vérifié que l’âge du véhicule respecte la limite d’âge à l’importation au Sénégal ;";
 }
 
 function base64ToBytes(base64: string): Uint8Array {
